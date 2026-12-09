@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="wd_st_left" x1="14" y1="30" x2="64" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38e8f5"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="wd_st_mid" x1="46" y1="16" x2="94" y2="106" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#c4f7ff"/>
+      <stop offset="42%" stop-color="#6d5bf6"/>
+      <stop offset="100%" stop-color="#4338ca"/>
+    </linearGradient>
+    <linearGradient id="wd_st_right" x1="80" y1="30" x2="116" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f0abfc"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+  </defs>
+  <path d="M14 44 C14 35 25 31 30 39 L53 84 C57 92 49 101 41 98 C36 96 33 92 30 87 L16 56 C14.5 52 14 48 14 44 Z" fill="url(#wd_st_left)"/>
+  <path d="M84 38 C89 29 103 31 107 41 L115 62 C119 72 111 83 101 81 C96 79 92 75 89 69 L82 50 C80 45 81 41 84 38 Z" fill="url(#wd_st_right)"/>
+  <path d="M36 95 L57 25 C60 16 73 16 76 25 L96 90 C99 99 90 106 82 103 C77 101 74 97 72 92 L66.5 70 L58 97 C55 104 44 106 39 100 C37 98 36 97 36 95 Z" fill="url(#wd_st_mid)" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1.5"/>
+</svg>

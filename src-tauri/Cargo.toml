@@ -1,0 +1,97 @@
+[package]
+name = "wavedrift"
+version = "0.1.1"
+license-file = "../LICENSE"
+description = "Wavedrift audio player"
+authors = ["Ampere"]
+edition = "2021"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+# The `_lib` suffix may seem redundant but it is necessary
+# to make the lib name unique and wouldn't conflict with the bin name.
+# This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
+name = "wavedrift_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "devtools"] }
+tauri-plugin-opener = "2"
+tauri-plugin-single-instance = "2"
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+log = "0.4"
+tauri-plugin-log = "2"
+
+# audio engine
+symphonia = { version = "0.5", features = ["mp3", "flac", "wav", "vorbis", "aac", "isomp4", "alac", "ogg", "aiff", "mkv", "caf"] }
+cpal = "0.15"
+rubato = "0.15"
+rustfft = "6"
+rtrb = "0.3"
+crossbeam-channel = "0.5"
+
+# library / database
+rusqlite = { version = "0.32", features = ["bundled"] }
+r2d2 = "0.8"
+r2d2_sqlite = "0.25"
+rusqlite_migration = "1"
+lofty = "0.21"
+dunce = "1"
+base64 = "0.22"
+# cover-art thumbnail generation — grid tiles get a ~256px re-encoded JPEG
+# instead of the original (often 800-3000px) embedded picture; see
+# library/thumbnails.rs and the art:// protocol handler in commands/library.rs.
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp", "gif", "bmp", "ico"] }
+
+# filesystem watching
+notify = "6"
+notify-debouncer-full = "0.3"
+walkdir = "2"
+jwalk = "0.8"
+rayon = "1.10"
+
+[target.'cfg(windows)'.dependencies]
+wasapi = "0.24"
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_System_Com",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_System_Variant",
+    "Win32_System_DataExchange",
+    "Win32_UI_Shell",
+    "Win32_UI_Shell_PropertiesSystem",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_Diagnostics_Debug",
+    "Win32_System_Threading",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_Graphics_Gdi",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Kernel",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_System_JobObjects",
+    "Win32_Security",
+] }
+# Reach the raw WebView2 COM objects Tauri hands back through
+# `WebviewWindow::with_webview` (see src-tauri/src/app/webview_harden.rs) —
+# Tauri's own WebviewWindowBuilder has no public API for disabling the
+# native context menu or selectively suppressing accelerator keys.
+# MUST track whatever version wry itself resolves (currently wry 0.55.1 ->
+# webview2-com 0.38.2 -> windows-core 0.61.2, confirmed via Cargo.lock) so
+# the `ICoreWebView2Controller` type PlatformWebview::controller() returns
+# is the exact same type these calls are made against — a version drift
+# here becomes a compile error (safe failure mode), not silent breakage.
+webview2-com = "0.38"
+windows-core = "0.61"
+
+# NOTE: release profile lives in the WORKSPACE ROOT Cargo.toml only — cargo
+# ignores profile sections in member crates ("profiles for the non root
+# package will be ignored"). The root deliberately sets `panic = "unwind"`
+# (untrusted user audio files must error, not abort the process); a member
+# section saying anything else is dead config that misleads readers.
+
