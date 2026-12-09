@@ -6,7 +6,7 @@ Wavedrift is a Windows player for the music and video you keep on disk. Studio i
 
 ## Studio
 
-On my own large library, fast scrolling feels noticeably smoother than it does in AIMP or foobar2000. The track table and cover grids render only what's near the viewport. Studio preloads nearby artwork thumbnails without loading the full-size cover for every album in the list.
+On my own large library, I can scroll faster and with less stutter than I do in AIMP or foobar2000. The track table and cover grids render only what's near the viewport. Studio preloads nearby artwork thumbnails without loading the full-size cover for every album in the list.
 
 You can turn the lower half of the window into a browser that suits your collection. Put Album Artist in one column, Album in the next and Track in the last. Picking an artist narrows the albums to its right. Swap in Folder, Genre or Year when those are better ways to find something. Add and resize the columns independently, mix cover grids with text lists, or expand one column when you need more room. The track table above has its own resizable, reorderable columns.
 
