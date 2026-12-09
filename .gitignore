@@ -1,0 +1,53 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Rust build output (workspace-level — see root Cargo.toml)
+/target
+
+# Graphify knowledge graph (regenerated, not source)
+graphify-out/
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Bundled binaries
+src-tauri/resources/bin/*.exe
+
+# Database backups
+backups/
+*.db
+*.db-wal
+*.db-shm
+
+# Claude & AI scratch/lock files
+.claude/
+*.lock.tmp
+
+# Compiled artifacts & debug symbols
+*.pdb
+*.obj
+
+
+# Shared bundle junction
+bundle/
+
+*.zip

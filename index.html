@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en" data-theme="wavedrift" style="background-color: #090a14; color-scheme: dark;">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <title>Wavedrift</title>
+    <script>
+      // Headless browser fallback / Playwright MCP test mode outside Tauri desktop
+      if (typeof window !== "undefined" && !window.__TAURI_INTERNALS__) {
+        const sampleTracks = [
+          {
+            id: 1,
+            title: "Hopes And Dreams",
+            artist: "Toby Fox",
+            album: "UNDERTALE Soundtrack",
+            album_artist: "Toby Fox",
+            genre: "Soundtrack",
+            year: 2015,
+            track_number: 87,
+            disc_number: 1,
+            duration_ms: 181000,
+            file_path: "C:\\Music\\Toby Fox - Hopes And Dreams.flac",
+            format: "flac",
+            sample_rate: 44100,
+            bits_per_sample: 16,
+            channels: 2,
+            bitrate: 1042,
+            has_art: false
+          },
+          {
+            id: 2,
+            title: "Prophecy",
+            artist: "Adrian von Ziegler",
+            album: "The Complete Works",
+            album_artist: "Adrian von Ziegler",
+            genre: "Celtic",
+            year: 2014,
+            track_number: 1,
+            disc_number: 1,
+            duration_ms: 215000,
+            file_path: "C:\\Music\\Adrian von Ziegler - Prophecy.flac",
+            format: "flac",
+            sample_rate: 44100,
+            bits_per_sample: 16,
+            channels: 2,
+            bitrate: 980,
+            has_art: false
+          },
+          {
+            id: 3,
+            title: "Rockefeller Street",
+            artist: "Nightcore",
+            album: "Nightcore Hits",
+            album_artist: "Nightcore",
+            genre: "Electronic",
+            year: 2011,
+            track_number: 4,
+            disc_number: 1,
+            duration_ms: 178000,
+            file_path: "C:\\Music\\Nightcore - Rockefeller Street.mp3",
+            format: "mp3",
+            sample_rate: 44100,
+            bits_per_sample: 16,
+            channels: 2,
+            bitrate: 320,
+            has_art: false
+          }
+        ];
+
+        window.__TAURI_INTERNALS__ = {
+          metadata: {
+            currentWindow: { label: "main" },
+            currentWebview: { label: "main" },
+            windows: [{ label: "main" }],
+            webviews: [{ label: "main" }]
+          },
+          invoke: async (cmd, args) => {
+            if (cmd === "player_snapshot") {
+              return {
+                playing: true,
+                position_ms: 164000,
+                duration_ms: 181000,
+                current_track_id: 1,
+                volume: 0.8,
+                output_sample_rate: 44100,
+                is_exclusive: false,
+                exclusive_status: "Shared"
+              };
+            }
+            if (cmd === "queue_snapshot") {
+              return {
+                repeat: "Off",
+                shuffle: false,
+                stop_after_current: false,
+                auto_advance: true,
+                order: "default",
+                len: sampleTracks.length,
+                current_pos: 0,
+                total_items: sampleTracks.length
+              };
+            }
+            if (cmd === "library_tracks_by_ids") {
+              const ids = (args && args.ids) || [];
+              return sampleTracks.filter(t => ids.includes(t.id));
+            }
+            if (cmd === "library_get_track") {
+              return sampleTracks.find(t => t.id === (args && args.id)) || sampleTracks[0];
+            }
+            if (cmd === "library_query") {
+              return { items: sampleTracks, total: sampleTracks.length };
+            }
+            if (cmd === "library_ordered_ids") {
+              return sampleTracks.map(t => t.id);
+            }
+            if (cmd === "library_facet_values") {
+              const kind = args && args.kind;
+              if (kind === "albumArtist" || kind === "artist") {
+                return [
+                  { value: "Toby Fox", count: 1, sample_track_id: 1, has_art: false },
+                  { value: "Adrian von Ziegler", count: 1, sample_track_id: 2, has_art: false },
+                  { value: "Nightcore", count: 1, sample_track_id: 3, has_art: false },
+                  { value: "UNDEAD CORPORATION", count: 5, sample_track_id: 1, has_art: false }
+                ];
+              }
+              if (kind === "album") {
+                return [
+                  { value: "UNDERTALE Soundtrack", count: 1, sample_track_id: 1, has_art: false },
+                  { value: "The Complete Works", count: 1, sample_track_id: 2, has_art: false },
+                  { value: "Nightcore Hits", count: 1, sample_track_id: 3, has_art: false }
+                ];
+              }
+              return [
+                { value: "Hopes And Dreams", count: 1, sample_track_id: 1, has_art: false }
+              ];
+            }
+            if (cmd === "library_art_micro_map") return {};
+            if (cmd === "settings_load") return {};
+            if (cmd === "theme_get") return "tokyo-night";
+            if (cmd.startsWith("watch_")) return [];
+            if (cmd.startsWith("library_")) return [];
+            if (cmd.startsWith("plugin:")) return null;
+            return [];
+          },
+          transformCallback: () => 1,
+          unregisterCallback: () => {},
+          callbacks: new Map()
+        };
+        window.__TAURI_EVENT_PLUGIN_INTERNALS__ = {
+          unregisterListener: () => {}
+        };
+      }
+    </script>
+  </head>
+  <body style="background-color: #0a0b16; margin: 0; padding: 0; overflow: hidden; user-select: none;" ondragstart="return false;">
+    <div id="root" style="height: 100vh; width: 100vw; background-color: #0a0b16;"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

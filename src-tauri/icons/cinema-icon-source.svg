@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="wd_cn_arc" x1="12" y1="18" x2="86" y2="110" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6d5bf6"/>
+      <stop offset="100%" stop-color="#c084fc"/>
+    </linearGradient>
+    <linearGradient id="wd_cn_play" x1="42" y1="28" x2="114" y2="98" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e0fbff"/>
+      <stop offset="45%" stop-color="#2fd8e6"/>
+      <stop offset="100%" stop-color="#6d5bf6"/>
+    </linearGradient>
+  </defs>
+  <path d="M23 29 C29 19 44 17 58 21 L82 28 C71 34 61 36 46 36 C35 36 29 46 29 64 C29 82 35 92 46 92 C61 92 71 94 82 100 L58 107 C31 115 12 95 12 64 C12 49 16 38 23 29 Z" fill="url(#wd_cn_arc)" stroke="#ffffff" stroke-opacity="0.20" stroke-width="1.5"/>
+  <path d="M47 35 C47 29.8 53 26.6 57.6 29.3 L107 58.5 C111.8 61.3 111.8 66.7 107 69.5 L57.6 98.7 C53 101.4 47 98.2 47 93 Z" fill="url(#wd_cn_play)" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1.5"/>
+</svg>

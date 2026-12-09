@@ -1,0 +1,17 @@
+Wavedrift third-party notices
+
+FFmpeg and FFprobe
+Copyright (c) 2000-2026 the FFmpeg developers.
+License: GNU GPL version 3 or later. See FFmpeg-LICENSE.txt.
+Homepage: https://ffmpeg.org/
+Upstream Windows build: https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/tag/autobuild-2026-12-08-12-40
+Variant: ffmpeg-n8.1.4-6-gb017be31ff-win64-gpl-8.1, static Windows x64.
+FFmpeg source revision: b017be31ff4553d6f20b0b50eaa4fb4405a0855b.
+Build scripts revision: 451e14d68f79cb7aa7916ff7f50961fc306ffb1f.
+Source, build scripts and dependency inputs: https://github.com/Kanso-Soft/Wavedrift-Desktop/releases/tag/v0.1.1
+FFmpeg and FFprobe are installed in resources/bin and invoked as command-line programs.
+
+AutoEq
+Copyright (c) 2018-2022 Jaakko Pasanen. See AutoEq-LICENSE.txt.
+The bundled headphone index references AutoEq results. Profiles are attributed to their measurement authors.
+Project and measurement sources: https://github.com/jaakkopasanen/AutoEq
