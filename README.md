@@ -8,7 +8,7 @@ Wavedrift is a Windows player for local music and video. Studio brings the track
 
 ![Wavedrift Studio showing the library, waveform and post-DSP spectrum](docs/screenshots/studio.png)
 
-Filter a music library by album, artist, or track without leaving the playback screen. The track list renders the rows around the current view, even when the library is large. You can see the waveform as you seek and check the spectrum after EQ or convolution. The audio engine supports WASAPI output.
+Filter a music library by album, artist, or track without leaving the playback screen. Right-click an album to show one of its tracks in File Explorer. The track list renders the rows around the current view, even when the library is large. You can see the waveform as you seek and check the spectrum after EQ or convolution. The audio engine supports WASAPI output.
 
 ## Cinema
 

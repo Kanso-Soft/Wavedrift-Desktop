@@ -742,7 +742,7 @@ export class VideoAudioDspEngine {
             break;
           }
 
-          // 18-Band EQ (Legacy foobar2000 / AIMP)
+          // 18-band graphic EQ
           case "equalizer_18":
           case "equalizer_18band": {
             const preampDb = Number(item.params?.preamp ?? 0);
@@ -1047,7 +1047,7 @@ export class VideoAudioDspEngine {
       this.outputGain.connect(this.hardLimiter);
       this.hardLimiter.connect(this.ctx.destination);
     } else {
-      // Off (foobar2000 default): pure 32-bit float direct to Windows audio engine
+      // Limiter off: pure 32-bit float direct to Windows audio engine
       this.outputGain.connect(this.ctx.destination);
     }
   }

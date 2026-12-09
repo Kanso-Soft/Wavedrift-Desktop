@@ -2887,7 +2887,7 @@ function AppContent() {
         const isSoleSelection =
           existingForKind.length === 1 && matchesVal(existingForKind[0].value, value);
         // If clicking on an item that is ALREADY the sole active filter for this facet,
-        // do NOT toggle it off (preserve foobar2000-style selection without accidental reset).
+        // do NOT toggle it off (preserve the selection without an accidental reset).
         // If there was a multi-selection, clicking one item narrows down (isolates) to that single item.
         if (isSoleSelection) {
           return filteredPrev;
@@ -4191,6 +4191,9 @@ function AppContent() {
           ]
         : []),
       { label: "", value: "", sep: true },
+      ...(kind === "album"
+        ? [{ label: tr("Показать в проводнике"), value: "reveal_album" }]
+        : []),
       {
         label: kind === "album" ? tr("Пересчитать ReplayGain альбома") : tr("Пересчитать ReplayGain"),
         value: "recheck_rg_facet",
@@ -4254,6 +4257,26 @@ function AppContent() {
             );
           }
         }
+      }
+    } else if (action === "reveal_album") {
+      try {
+        const ids = await resolveFacetTrackIds(kind, value);
+        if (ids.length === 0) {
+          showPlaylistNotice(tr("Нет треков в выборке"));
+          return;
+        }
+        const lastTrackId = ids[ids.length - 1];
+        for (const trackId of ids) {
+          try {
+            await system.revealInExplorer(trackId);
+            return;
+          } catch (err) {
+            const missing = typeof err === "object" && err !== null && "code" in err && err.code === "not_found";
+            if (!missing || trackId === lastTrackId) throw err;
+          }
+        }
+      } catch (err) {
+        showGlobalError(formatError(err));
       }
     } else if (action === "recheck_rg_facet") {
       const ids = await resolveFacetTrackIds(kind, value);
