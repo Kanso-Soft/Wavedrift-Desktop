@@ -1281,7 +1281,7 @@ mod tests {
 
     #[test]
     fn test_open_problematic_mp3() {
-        let p = Path::new(r"E:\Users\Ampere\Music\Blackstripe\Singles\Blackstripe - Dopamine.mp3");
+        let p = Path::new(r"C:\demo\music\sample-track.mp3");
         if p.exists() {
             let res = open(p);
             assert!(res.is_ok(), "Failed to open problematic mp3: {:?}", res.err());
@@ -1295,7 +1295,7 @@ mod tests {
 
     #[test]
     fn test_compute_waveform() {
-        let p = Path::new(r"E:\Users\Ampere\Music\8Er$\Singles\8Er$ - Selectah.mp3");
+        let p = Path::new(r"C:\demo\music\waveform-sample.mp3");
         if p.exists() {
             let wf = compute_waveform(p, 800);
             assert!(wf.is_ok(), "Failed to compute waveform: {:?}", wf.err());
@@ -1308,7 +1308,7 @@ mod tests {
 
     #[test]
     fn test_open_ape_and_mp4_files() {
-        let ape_path = Path::new(r"E:\Users\Ampere\Music\Globus\Singles\Globus - EPICON.ape");
+        let ape_path = Path::new(r"C:\demo\music\sample.ape");
         if ape_path.exists() {
             let res = open(ape_path);
             assert!(res.is_ok(), "Failed to open APE file: {:?}", res.err());
@@ -1319,7 +1319,7 @@ mod tests {
             assert!(samples.unwrap().is_some(), "Expected samples from APE");
         }
 
-        let mp4_path = Path::new(r"E:\Users\Ampere\Music\GLWZBLL\Severe Consequences\M.O.O.N - Dust.mp4");
+        let mp4_path = Path::new(r"C:\demo\music\sample.mp4");
         if mp4_path.exists() {
             let res = open(mp4_path);
             assert!(res.is_ok(), "Failed to open MP4 file: {:?}", res.err());
@@ -1330,7 +1330,7 @@ mod tests {
             assert!(samples.unwrap().is_some(), "Expected samples from MP4");
         }
 
-        let opus_path = Path::new(r"E:\Users\Ampere\Music\Egoist\KABANERI OF THE IRON FORTRESS\01. chelly — KABANERI OF THE IRON FORTRESS.opus");
+        let opus_path = Path::new(r"C:\demo\music\sample.opus");
         if opus_path.exists() {
             let res = open(opus_path);
             assert!(res.is_ok(), "Failed to open Opus file: {:?}", res.err());
@@ -1352,8 +1352,8 @@ mod tests {
     #[test]
     fn test_open_preloaded_matches_streaming() {
         let cases = [
-            r"E:\Users\Ampere\Music\Blackstripe\Singles\Blackstripe - Dopamine.mp3",
-            r"E:\Users\Ampere\Music\Globus\Singles\Globus - EPICON.ape",
+            r"C:\demo\music\sample-track.mp3",
+            r"C:\demo\music\sample.ape",
         ];
         for case in cases {
             let p = Path::new(case);
@@ -1381,7 +1381,7 @@ mod tests {
         // Opus is always ffmpeg-backed (`skip_symphonia_for`) — `open_preloaded`
         // must transparently fall back to the streaming path rather than
         // trying (and failing) to probe it as a symphonia-decodable format.
-        let opus_path = Path::new(r"E:\Users\Ampere\Music\Egoist\KABANERI OF THE IRON FORTRESS\01. chelly — KABANERI OF THE IRON FORTRESS.opus");
+        let opus_path = Path::new(r"C:\demo\music\sample.opus");
         if opus_path.exists() {
             let res = open_preloaded(opus_path, false);
             assert!(res.is_ok(), "open_preloaded should fall back to ffmpeg streaming for opus: {:?}", res.err());
@@ -1392,8 +1392,8 @@ mod tests {
     #[test]
     fn test_seek_simulation() {
         let test_files = [
-            r"E:\Users\Ampere\Music\NTE10AM - Whatever It Says (feat. Guriri).mp3",
-            r"C:\Users\Ampere\AppData\Local\Temp\test_convert_plain.opus",
+            r"C:\demo\music\sample-seek.mp3",
+            r"C:\demo\music\sample-seek.opus",
         ];
         for f in test_files {
             let p = Path::new(f);

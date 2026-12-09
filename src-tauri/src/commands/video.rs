@@ -3158,10 +3158,10 @@ mod tests {
 
     #[test]
     fn test_extract_path_from_uri() {
-        let uri_str = "http://video.localhost/C%3A%2FUsers%2FAmpere%2FVideos%2Ftest%20video.mp4";
+        let uri_str = "http://video.localhost/C%3A%2FUsers%2Fdemo%2FVideos%2Ftest%20video.mp4";
         let uri: tauri::http::Uri = uri_str.parse().unwrap();
         let path = extract_path_from_uri(&uri);
-        assert_eq!(path.to_string_lossy().replace('\\', "/"), "C:/Users/Ampere/Videos/test video.mp4");
+        assert_eq!(path.to_string_lossy().replace('\\', "/"), "C:/Users/demo/Videos/test video.mp4");
     }
 
     #[test]
@@ -3209,8 +3209,8 @@ mod tests {
         // Windows path straight from frontend state (backslashes) — both
         // MUST produce the same key for the same real file, or the status
         // poll can never see a job the streaming handler actually finished.
-        let forward = Path::new("E:/Users/Ampere/Videos/clip.mp4");
-        let backslash = Path::new("E:\\Users\\Ampere\\Videos\\clip.mp4");
+        let forward = Path::new("C:/Users/demo/Videos/clip.mp4");
+        let backslash = Path::new("C:\\Users\\demo\\Videos\\clip.mp4");
         let k1 = compute_cache_key(forward, 1000, 500, 0, "transcode_hw");
         let k2 = compute_cache_key(backslash, 1000, 500, 0, "transcode_hw");
         assert_eq!(k1, k2, "cache key must not depend on path separator style");
@@ -3234,7 +3234,7 @@ mod tests {
     #[test]
     fn test_probe_user_hevc_video() {
         tauri::async_runtime::block_on(async {
-            let path_str = "E:\\Users\\Ampere\\Videos\\2026-09-15 05-37-41.mp4";
+            let path_str = "C:\\demo\\videos\\sample-hevc.mp4";
             if Path::new(path_str).exists() {
                 let res = probe_video_info(path_str.to_string()).await;
                 assert!(res.is_ok());
@@ -3257,7 +3257,7 @@ mod tests {
         // for a unit test; this exercises the encode path directly instead,
         // which is what actually changed (complete-file output, no more
         // indeterminate `Content-Range: .../*`).
-        let path_str = "E:\\Users\\Ampere\\Videos\\2026-09-15 05-37-41.mp4";
+        let path_str = "C:\\demo\\videos\\sample-hevc.mp4";
         if Path::new(path_str).exists() {
             let manager = r2d2_sqlite::SqliteConnectionManager::memory();
             let pool = r2d2::Pool::builder().max_size(1).build(manager).unwrap();
@@ -3281,7 +3281,7 @@ mod tests {
 
     #[test]
     fn test_thumbnail_user_hevc_video() {
-        let path_str = "E:\\Users\\Ampere\\Videos\\2026-09-15 05-37-41.mp4";
+        let path_str = "C:\\demo\\videos\\sample-hevc.mp4";
         if Path::new(path_str).exists() {
             if let Some(ffmpeg_bin) = crate::audio::ffmpeg::resolve_ffmpeg() {
                 let jpeg = capture_frame_jpeg(&ffmpeg_bin, Path::new(path_str), 1.0);

@@ -641,17 +641,17 @@ mod tests {
 
     #[test]
     fn test_read_art_on_real_files() {
-        let p = Path::new(r"E:\Users\Ampere\Music\8Er$\Singles\8Er$ - Selectah.mp3");
+        let p = Path::new(r"C:\demo\music\waveform-sample.mp3");
         if p.exists() {
             let (tags, _art) = read_tags_and_art(p);
-            assert_eq!(tags.title, "8Er$ - Selectah");
+            assert!(!tags.title.is_empty());
         }
     }
 
     #[test]
     fn test_transfer_art_between_files() {
-        let src_path = Path::new(r"C:\Users\Ampere\.gemini\antigravity\brain\da5f9d6a-f159-4ae1-9fe5-3d72739bba48\scratch\test_with_art.mp3");
-        let dst_opus = Path::new(r"C:\Users\Ampere\.gemini\antigravity\brain\da5f9d6a-f159-4ae1-9fe5-3d72739bba48\scratch\test_out1.opus");
+        let src_path = Path::new(r"C:\demo\music\test_with_art.mp3");
+        let dst_opus = Path::new(r"C:\demo\music\test_out1.opus");
 
         if src_path.exists() && dst_opus.exists() {
             assert!(file_has_art(src_path));
@@ -663,14 +663,14 @@ mod tests {
 
     #[test]
     fn test_read_tags_on_ape_and_mp4() {
-        let ape = Path::new(r"E:\Users\Ampere\Music\Globus\Singles\Globus - EPICON.ape");
+        let ape = Path::new(r"C:\demo\music\sample.ape");
         if ape.exists() {
             let tags = read_tags_fast(ape);
             assert!(tags.duration_ms > 0, "APE duration should be > 0 ms, got {}", tags.duration_ms);
             assert_eq!(tags.channels, Some(2));
         }
 
-        let mp4 = Path::new(r"E:\Users\Ampere\Music\GLWZBLL\Severe Consequences\M.O.O.N - Dust.mp4");
+        let mp4 = Path::new(r"C:\demo\music\sample.mp4");
         if mp4.exists() {
             let tags = read_tags_fast(mp4);
             assert!(tags.duration_ms > 0, "MP4 duration should be > 0 ms, got {}", tags.duration_ms);

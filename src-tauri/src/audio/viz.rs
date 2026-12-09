@@ -247,7 +247,7 @@ mod tests {
 
     #[test]
     fn test_analyze_selectah() {
-        let path = std::path::Path::new(r"E:\Users\Ampere\Music\8Er$\Singles\8Er$ - Selectah.mp3");
+        let path = std::path::Path::new(r"C:\demo\Music\example.mp3");
         if !path.exists() {
             return;
         }

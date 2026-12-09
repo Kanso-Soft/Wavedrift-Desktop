@@ -34,7 +34,7 @@ c) Remove, alter, suppress, or obscure any copyright notices, authorship credits
 5. DISTRIBUTION AND HOSTING
 ================================================================================
 Official compiled binary releases and installers are published exclusively through official channels:
-- Official GitHub Repository: https://github.com/Kanso-Soft/Wavedrift
+- Official GitHub Repository: https://github.com/Kanso-Soft/Wavedrift-Desktop
 
 Third parties may link directly to the official repository releases. Direct re-hosting or mirror distribution of pre-compiled installers is permitted only if the installer file is distributed in its original, unmodified, bit-for-bit identical binary form without wrapper installers, download managers, or paywalls.
 
@@ -64,6 +64,6 @@ THIRD-PARTY COMPONENTS
 
 This EULA covers Wavedrift. It does not restrict rights granted by the separate licenses of the third-party components included with it.
 
-FFmpeg and FFprobe are distributed under GNU GPL version 3 or later. The full license and attribution are in resources/FFmpeg-LICENSE.txt and resources/THIRD_PARTY_NOTICES.txt. Corresponding source, including the build scripts and dependency sources, is available with the Windows release.
+FFmpeg and FFprobe are distributed under GNU GPL version 3 or later. The full license and attribution are in src-tauri/resources/FFmpeg-LICENSE.txt and src-tauri/resources/THIRD_PARTY_NOTICES.txt (installed under resources/ in the Windows package). Corresponding source, including the build scripts and dependency sources, is available with the Windows release.
 
-The AutoEq index retains its upstream MIT notice. See resources/AutoEq-LICENSE.txt.
+The AutoEq index retains its upstream MIT notice. See src-tauri/resources/AutoEq-LICENSE.txt (installed at resources/AutoEq-LICENSE.txt).

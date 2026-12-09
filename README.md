@@ -36,7 +36,7 @@ Studio watches selected folders for changes, edits music tags and cover art, and
 
 ## Build on Windows
 
-Install Rust, MSVC Build Tools, Node.js and the Tauri 2 Cargo CLI. Build the installer with this command.
+Install Rust, MSVC Build Tools, Node.js and the Tauri 2 Cargo CLI. Build the installer with:
 
 ```powershell
 npm ci
