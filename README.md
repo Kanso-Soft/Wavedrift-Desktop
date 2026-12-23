@@ -47,4 +47,4 @@ The build fetches and verifies pinned FFmpeg tools when they are missing. Window
 
 ## License
 
-Copyright (c) 2026 Kanso-Soft. Wavedrift is distributed under its [Freeware & Source-Available EULA](LICENSE). The bundled FFmpeg executables use GPL-3.0-or-later. See [third-party notices and corresponding source](src-tauri/resources/THIRD_PARTY_NOTICES.txt).
+Copyright (c) 2026 Kanso-Soft. Wavedrift's own code is distributed under the [MIT License](LICENSE). The bundled FFmpeg executables use GPL-3.0-or-later. See [third-party notices and corresponding source](src-tauri/resources/THIRD_PARTY_NOTICES.txt).

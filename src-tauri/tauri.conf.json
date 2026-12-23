@@ -47,7 +47,7 @@
       "nsis"
     ],
     "publisher": "Kanso-Soft",
-    "copyright": "Copyright (c) 2026 Kanso-Soft. All rights reserved.",
+    "copyright": "Copyright (c) 2026 Kanso-Soft. MIT License.",
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",
